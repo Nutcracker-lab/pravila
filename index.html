@@ -59,6 +59,14 @@ button,input,select{font:inherit;color:inherit}
 body::before{content:"";display:block;position:sticky;top:var(--bar);z-index:3;height:3px;margin-bottom:-3px;background:var(--ink)}
 body:has(#top[hidden])::before{display:none}
 .band h1+*{margin-top:14px}
+.band.drawn{padding-bottom:0}
+/* книги справа от названия стоят на линии шапки; на узком экране они меньше, чтобы название не сжималось */
+.band.piled{--pile:clamp(54px,41vw - 77px,90px);display:grid;align-items:center;min-height:112px}.piled .in{width:100%}.piled h1{padding-right:calc(var(--pile) + 6px)}
+#pile{position:absolute;right:calc(max(0px,50% - 590px) + clamp(16px,4vw,40px));bottom:0;width:var(--pile)}#pile svg{display:block;width:100%}
+@media(min-width:600px){.piled h1{padding-right:120px}}
+@media(max-width:319px){#pile{display:none}.piled h1{padding-right:0}}
+#pic{width:min(360px,100%);margin:16px auto 0}#pic svg{display:block;width:100%}
+@media(min-width:760px){.drawn .in{display:grid;grid-template:auto 1fr/minmax(0,1fr) 360px;column-gap:40px}#pic{grid-area:1/2/3/3;margin:6px 0 0}}
 
 main .in{padding-block:clamp(24px,3.6vw,40px) 72px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:2px solid var(--ink);border-radius:10px;background:var(--lime);font-weight:600;cursor:pointer;text-decoration:none;transition:translate .12s}
@@ -73,9 +81,15 @@ label{display:block;font-weight:600;margin-bottom:8px}
 .err{color:var(--red);font-weight:500;margin-top:8px}
 
 /* ученики */
-.who{display:grid;gap:36px}
+.who>*{max-width:720px}
+#add-open{margin:8px 0 0 -12px;font-size:18px}
+.add{margin-top:24px}.add.first{margin-top:0}
+#add-no{padding:0;margin-top:4px}
+.who>.err{margin-top:10px}
+.foot{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:40px;padding-top:12px;border-top:1px solid var(--line)}
+.foot a{display:flex;align-items:center;min-height:44px;font-size:15px;color:var(--muted);text-underline-offset:4px}
 .add>div{display:flex;gap:10px}.add input{flex:1}
-.add .hint{margin-top:8px}.add .hint a{display:inline-block;padding-block:10px;text-underline-offset:4px}
+.add .hint{margin-top:8px}
 
 /* перенос учеников */
 .move{display:grid;gap:40px;max-width:44em}
@@ -91,7 +105,6 @@ label{display:block;font-weight:600;margin-bottom:8px}
 .ico{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:10px;background:none;color:var(--muted);cursor:pointer}
 .ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .empty{font-size:20px;max-width:34em}
-@media(min-width:900px){.who{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:56px}}
 
 /* классы */
 .grades{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:12px}
@@ -204,6 +217,11 @@ body:has(#bar:not([hidden])) main .in{padding-bottom:150px}
 .key .v::before{margin-top:0}
 .band .crumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:12px;font-size:17px;line-height:1.35}
 .band .crumb b{flex:none;padding:3px 12px;border:1.5px solid var(--ink);border-radius:10px;background:var(--surface);font-size:15px;font-weight:600}
+/* добавить правило в урок: высота одна и та же до и после нажатия, чтобы страница не прыгала */
+.les{display:grid;align-content:center;min-height:70px;margin:20px 0 -8px;font-size:17px}.les:empty{display:none}
+.les>p{color:var(--muted)}.les>div{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;min-height:44px}
+.les .again{min-height:44px;margin:0;padding:0;gap:10px;background:none}.les .again::before{width:12px;height:12px}
+.les u{text-decoration-thickness:1.5px;text-underline-offset:5px}.les .again:hover u{text-decoration-thickness:2.5px}.les .link{padding:0}
 .ex{margin-top:clamp(32px,4.4vw,52px)}
 .ex h2{font:500 21px/1.25 var(--title);letter-spacing:-.03em}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-bottom:18px;border-bottom:2px solid var(--ink)}
@@ -245,21 +263,32 @@ body:has(#bar:not([hidden])) main .in{padding-bottom:150px}
 .turn .new{border-color:var(--ink);background:var(--lime)}.turn .new small{color:var(--ink)}
 @media(max-width:620px){.turn{grid-template-columns:minmax(0,1fr)}.turn .next{grid-column:1;order:-1}}
 
-/* предлагаемый план урока */
+/* карточка «Идеи для урока» и урок по шагам */
 .plan-card{background:var(--surface);border-radius:16px;padding:18px clamp(16px,2.4vw,24px) 20px;margin-bottom:24px}
 .plan-card h2{font:500 20px/1.25 var(--title);letter-spacing:-.03em}
 .plan-card h3{font-size:17px;font-weight:600;line-height:1.35}
 .pc-g{margin-top:16px;font-size:17px;line-height:1.35}
-.pc-g+.pc-g{margin-top:18px;border-top:1px solid var(--line)}
+.pc-g+.pc-g{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
 .pc-g h3+ul,.pc-g h3+p{margin-top:10px}
+.pc-g .ico{width:40px;margin:-6px -10px -6px 0}.pc-g .ico:has(+.ico){margin-right:0}.pc-g .ico+.ico{margin-left:-8px}.pc-g .ico svg{stroke-width:1.6}
+.pc-g .gone{color:var(--muted)}.pc-g .link{flex:none;margin-block:-6px;padding:0;font-size:15px;color:var(--ink)}
+.pc-g li{display:flex;align-items:center;justify-content:space-between;gap:8px}.pc-g li span{flex:1;min-width:0}
+.pc-g .again{gap:7px;min-height:44px;margin:4px 0 -10px -12px;font-size:15px;font-weight:400;color:var(--muted)}
+.pc-g .again::before{width:11px;height:11px;background-size:100% 1.5px,1.5px 100%}
 .pc-g li+li{margin-top:12px}
-.pc-l{display:flex;align-items:center;gap:12px;min-height:54px;list-style:none}
-.pc-l span{margin-left:auto}
-summary.pc-l{cursor:pointer}
-.pc-g[open]{padding-bottom:14px}
-.pc-g.none{padding:16px 0 12px}
-.plan-card .acts{align-items:center;gap:4px 20px;margin-top:8px}
-.plan-card .acts .link{padding:0}
+.plan-card .acts{align-items:center;gap:4px 20px;margin-top:22px}
+.plan-card .acts .link{padding:0}.plan-card .acts p{display:flex;flex-wrap:wrap;gap:0 20px}.plan-card .quiet{font-weight:400;color:var(--muted)}
+/* облачко показывает на «Изменить»: на телефоне снизу, на широком экране сбоку */
+.bub{position:relative;display:flex;align-items:center;gap:16px;max-width:100%;padding:4px 16px;border-radius:14px;background:#ecdcae;font-size:16px;line-height:1.35;animation:rise .3s ease-out .4s backwards}
+.bub::before{content:"";position:absolute;left:-6px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:3px;background:inherit;transform:rotate(45deg)}
+.bub>*{position:relative}.plan-card .acts:has(.bub) .quiet{font-weight:600;color:var(--ink)}
+@media(min-width:701px){.plan-card .acts p:has(+.bub){display:contents}.bub{order:1}.bub~*,.plan-card .acts:has(.bub) [data-end]{order:2}}
+@media(max-width:700px){.plan-card .acts p:has(+.bub){margin-bottom:4px!important}.bub::before{left:34px;top:-6px;margin:0}}
+@media(max-width:700px){.plan-card .acts p{flex-basis:100%;justify-content:space-between;margin-bottom:-8px}}
+.wave .ico{animation:pop .24s ease-out var(--w) backwards}.wave .again{animation:rise .24s ease-out .28s backwards}
+.fade{pointer-events:none}.fade :is(.ico,.gone,.again){opacity:0;transition:opacity .12s}
+@keyframes pop{from{opacity:0;scale:.6}}@keyframes rise{from{opacity:0;translate:0 8px}}
+@media(prefers-reduced-motion:reduce){.wave .ico,.wave .again,.bub{animation:none}.fade :is(.ico,.gone,.again){transition:none}}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
 .note.over{background:none;border:1px solid var(--line)}
 /* степпер: линия с точками выезжает из-под шапки, когда прокрутили заголовок плана */
@@ -282,13 +311,25 @@ summary.pc-l{cursor:pointer}
 .stp{border-bottom:2px solid var(--line);scroll-margin-top:calc(var(--bar) + 50px)}
 .stp.open{border-color:var(--ink)}
 .stp h2{font:500 clamp(17.5px,2.1vw,21px)/1.25 var(--title);letter-spacing:-.03em}
-.stp h2 button{display:grid;grid-template-columns:34px minmax(0,1fr) 14px;gap:0 10px;align-items:center;width:100%;min-height:76px;padding:14px 6px;border:0;background:none;text-align:left;font-weight:inherit;cursor:pointer}
+.stp h2 button{display:grid;grid-template-columns:34px minmax(0,1fr) 14px;gap:0 10px;align-items:center;align-content:center;width:100%;min-height:76px;padding:14px 6px;border:0;background:none;text-align:left;font-weight:inherit;cursor:pointer}
 .stp h2 b{font-size:28px;font-weight:500;line-height:1}
-.stp h2 small{display:block;font-family:var(--ui);letter-spacing:0;margin-top:3px;font-size:16px;font-weight:400;line-height:1.35;color:var(--muted)}
+.stp h2 b,.stp h2 span,.stp h2 button::after{grid-row:1}
+.stp h2 small{grid-area:2/2/3/-1;min-width:0;font:400 15px/1.35 var(--ui);letter-spacing:0;color:var(--muted)}
+.stp h2 i{display:block;margin-top:4px;font-style:normal}
+.stp h2 .r{overflow:hidden;font-size:16px;color:var(--ink);text-overflow:ellipsis;white-space:nowrap}
+.stp.open h2 small{display:none}
 .stp h2 button::after,.nr>h3 button::after{content:"";width:10px;height:10px;margin-top:-5px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 .stp h2 [aria-expanded=true]::after,.nr [aria-expanded=true]::after{margin-top:5px;transform:rotate(-135deg)}
 .stp .body{margin:0;padding:2px 0 30px}
-.stp .body>.why:first-child{margin-top:0}
+.coach{max-width:46em;margin-top:8px;padding-left:13px;border-left:1.5px solid #c9bd8f;font-size:16px;line-height:1.45;color:var(--muted)}
+.coach summary{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:44px;font-weight:600;list-style:none;cursor:pointer}
+.coach summary::-webkit-details-marker{display:none}
+.coach summary::after{content:"";flex:none;width:7px;height:7px;margin:-4px 3px 0 0;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.coach[open] summary::after{margin-top:4px;transform:rotate(-135deg)}
+.coach[open]{padding-bottom:2px}
+.coach h4{margin:12px 0 2px;font-size:15px;font-weight:600;line-height:1.4}.coach summary+h4{margin-top:0}
+.coach p{margin-bottom:8px}.coach em{overflow-wrap:anywhere}
+.stp .body>.coach{margin-top:0}
 .stp .body>.btn{margin-top:28px;padding:8px clamp(12px,3.6vw,22px)}
 .stp h2 span{text-wrap:balance}
 .olds>li,.nr,.new-r,.mixed .try{padding:18px;border-radius:16px;background:var(--surface)}
@@ -304,7 +345,7 @@ summary.pc-l{cursor:pointer}
 .nr.many{padding-block:0}
 .nr.many>div{padding-bottom:18px}
 .nr>h3 button{display:grid;grid-template-columns:minmax(0,1fr) 14px;gap:10px;align-items:center;width:100%;min-height:64px;padding:12px 6px 12px 0;border:0;background:none;font-size:17px;font-weight:500;letter-spacing:inherit;line-height:1.3;text-align:left;cursor:pointer}
-.tally+.nrs{margin-top:10px}.why+.nrs{margin-top:22px}
+.tally+.nrs{margin-top:10px}.stp .body>:is(.nrs,.tally):first-child{margin-top:0}.stp .body>.pickup:first-child{margin-top:8px}
 .nr.many .kind{font-size:16px}.nr>div>.kind:first-child{margin-top:16px;padding-top:0;border:0}.nr.many>div>.kind:first-child{margin-top:4px}
 .nr .pane:last-child>ol>li:last-child{padding-bottom:0;border:0}
 .pc-g li small,.new-r h3 small,.nr>h3 small,.olds .tt h3 small,.with li small,.see .a small{display:block;font-family:var(--ui);letter-spacing:0;margin-top:2px;font-size:15px;font-weight:400;line-height:1.35;color:var(--muted)}
@@ -360,21 +401,24 @@ summary.pc-l{cursor:pointer}
 #pk::backdrop{background:#22293199}
 .pk-top{padding:14px 20px 14px;border-bottom:2px solid var(--ink)}
 .pk-top>div{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
-.pk-top h2{font:500 20px/1.25 var(--title);letter-spacing:-.03em;outline:0}
+.pk-top h2{min-width:0;font:500 20px/1.25 var(--title);letter-spacing:-.03em;outline:0}.pk-top .link{flex:none;padding-inline:0}
+.pk-now{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;margin:-4px 0 8px;font-size:16px;line-height:1.3}
+.pk-now span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;min-width:0;overflow:hidden;color:var(--muted)}.pk-now .link{flex:none;padding-inline:0}
 .pk-list{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:6px 20px 24px}
 .pk-list h3{margin:22px 0 4px;font-size:16px;font-weight:600;color:var(--muted)}
 .pk-list details{border-bottom:1px solid var(--line)}
 .pk-list summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:8px 0;font-weight:600;line-height:1.3;list-style:none;cursor:pointer}
-.pk-list summary::-webkit-details-marker,.pc-g>summary::-webkit-details-marker{display:none}
-.pk-list summary::after,.pc-g>summary::after{content:"";flex:none;width:9px;height:9px;margin:-5px 4px 0 0;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
-.pk-list [open]>summary::after,.pc-g[open]>summary::after{margin-top:5px;transform:rotate(-135deg)}
+.pk-list summary::-webkit-details-marker{display:none}
+.pk-list summary::after{content:"";flex:none;width:9px;height:9px;margin:-5px 4px 0 0;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.pk-list [open]>summary::after{margin-top:5px;transform:rotate(-135deg)}
 .pk-list .pick,.pk-list .take{border-top:1px solid var(--line)}
 .pk-list .pick:has(:disabled){cursor:default;color:var(--muted)}
 .take{display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:16px;align-items:center;width:100%;min-height:52px;padding:10px 0;border:0;background:none;text-align:left;line-height:1.35;cursor:pointer}
 .take:disabled{color:var(--muted);cursor:default}
 .take small{display:block;font-size:15px;color:var(--muted)}
 .pk-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:12px 20px calc(12px + env(safe-area-inset-bottom));border-top:3px solid var(--ink);background:var(--surface)}
-.pk-bar p{flex:1 1 150px;font-weight:600;line-height:1.35}
+.pk-bar p{flex:1 1 150px;font-weight:600;line-height:1.35}.pk-bar p:empty{display:none}.pk-bar .btn{margin-left:auto}
+.pk-bar small{display:block;font-size:15px;font-weight:400;color:var(--muted)}
 @media(max-width:700px){#pk{height:100%;border:0;border-radius:0;box-shadow:none}.pk-top{padding:10px 16px 12px}.pk-list{padding-inline:16px}.pk-bar{padding-inline:16px}}
 
 /* корзина */
@@ -395,6 +439,7 @@ summary.pc-l{cursor:pointer}
   #back:hover{background:#2229311a}
   .side button:hover{background:var(--surface)}
   #list li:hover,.row-r:not(.was):hover{background:var(--surface);box-shadow:-8px 0 0 var(--surface),8px 0 0 var(--surface)}
+  .coach summary:hover{color:var(--ink)}
   .ico:hover{color:var(--ink);background:var(--line)}
   .again:hover,.stp h2 button:hover,.pk-list summary:hover,.take:hover{background:#2229310f}
   .tabs button:not([aria-selected=true]):hover{background:var(--soft-hover)}
@@ -422,6 +467,7 @@ summary.pc-l{cursor:pointer}
 #inst .note{display:block;margin-top:18px;padding:10px 14px;font-weight:500}#inst .hint{margin-top:14px}
 #inst .link,#fresh .link,#offer .link{padding:0}#inst .link{margin-top:18px}
 @media(max-width:600px){#inst main .in>.btn{width:100%}}
+#inst-link{padding:8px 0}#inst-link a{font-size:17px;font-weight:600;color:var(--ink);text-decoration-thickness:1.5px}
 #fresh{margin-bottom:32px;padding:18px clamp(16px,2.4vw,24px) 14px;border-radius:16px;background:var(--surface)}
 #fresh p{margin-top:10px}
 #fresh .acts,#offer .acts{align-items:center;gap:4px 20px;margin-top:16px}
@@ -475,7 +521,7 @@ body:has(#bar:not([hidden])) #offer{display:none}
       if (n) care('Сначала сохраните учеников', inner ? `Сейчас приложение открыто внутри другой программы, например Telegram. Ваши ученики и отметки сохранены только здесь, и в ${other} их не будет видно.` : 'Из Firefox установить приложение нельзя, а в другом браузере ваших учеников и отметок не будет видно.',
         'Поэтому скопируйте учеников здесь и вставьте там. Отсюда они при этом не удалятся.');
       steps([...(n ? [COPY] : []), inner ? `Откройте эту страницу в ${other}. Обычно для этого в меню в углу экрана есть пункт «Открыть в браузере»` : `Откройте эту ссылку в ${other}`,
-        ...(n ? ['Там под списком учеников нажмите «Перенести учеников между устройствами» и вставьте список'] : []), 'Там же, под списком учеников, нажмите «Установить приложение»']);
+        ...(n ? ['Там внизу первого экрана нажмите «Перенести учеников с другого устройства» и вставьте список'] : []), 'Там же внизу первого экрана нажмите «Установить приложение»']);
     } else if (apart){
       if (n) care('Сначала сохраните учеников', 'Сейчас ваши ученики и отметки лежат в браузере, на этой странице. У установленного приложения будет свой список, сначала пустой: сами ученики туда не перейдут. Поэтому скопируйте их здесь, а потом вставьте там.',
         `Отсюда они при этом не удалятся. Но если не заходить на эту страницу около недели, ${gadget} может сам удалить список из браузера. Установленного приложения это не касается.`);
@@ -531,10 +577,10 @@ body:has(#bar:not([hidden])) #offer{display:none}
     $('inst-copied').textContent = ok ? `Скопировано: ${people(n)}. Пока не вставите их, ничего другого не копируйте.` : 'Скопировать не получилось. Вернитесь в приложение и под списком учеников откройте «Перенести учеников между устройствами».';
   });
 
-  /* ---------- ссылка под списком учеников ---------- */
+  /* ---------- ссылка внизу первого экрана ---------- */
   function link(){
-    const box = $('add'); if (app || !box) return;
-    if (!$('inst-link')) box.insertAdjacentHTML('beforeend', '<p class="hint" id="inst-link"></p>');
+    const box = $('foot'); if (app || !box) return;
+    if (!$('inst-link')) box.insertAdjacentHTML('afterbegin', '<p id="inst-link"></p>');
     $('inst-link').innerHTML = has('rus-installed') ? `Приложение уже установлено. Открывайте его ${android ? 'с главного экрана' : 'как обычное приложение'}.` : '<a href="#">Установить приложение</a>';
   }
 
@@ -570,7 +616,7 @@ body:has(#bar:not([hidden])) #offer{display:none}
       try { t = await navigator.clipboard.readText(); } catch { return said.innerHTML = 'Вставить не получилось. Нажмите ещё раз и подтвердите кнопкой «Вставить».'+hand; }
       moved = true;
       const got = await window.pupils.take(t).catch(() => null);
-      if (!got){ moved = false; return said.innerHTML = 'Скопированного списка учеников нет. Откройте прежнюю страницу в браузере, под списком учеников нажмите «Установить приложение», затем «Скопировать учеников» и вернитесь сюда.'+hand; }
+      if (!got){ moved = false; return said.innerHTML = 'Скопированного списка учеников нет. Откройте прежнюю страницу в браузере, внизу первого экрана нажмите «Установить приложение», затем «Скопировать учеников» и вернитесь сюда.'+hand; }
       put('rus-fresh', 1);
       $('fresh').innerHTML = `<h2>Готово</h2><p role="status">Перенесено: ${people(got[0]+got[1])}. Отметки и начатые планы тоже здесь.</p>`;
     };
@@ -580,7 +626,7 @@ body:has(#bar:not([hidden])) #offer{display:none}
   const today = new Date().toDateString(); if (!has('rus-first')) put('rus-first', today);
   addEventListener('DOMContentLoaded', () => {
     link(); fresh();
-    $('add').addEventListener('click', e => { if (e.target.closest('#inst-link a')){ e.preventDefault(); open(); } });
+    $('foot').addEventListener('click', e => { if (e.target.closest('#inst-link a')){ e.preventDefault(); open(); } });
     new MutationObserver(() => { if (!moved) fresh(); }).observe($('list'), {childList:true});
     if (get('rus-first')!==today){ due = true; setTimeout(offer, 1200); }
   });
@@ -591,20 +637,25 @@ body:has(#bar:not([hidden])) #offer{display:none}
 <div id="v-who" hidden>
   <div class="band"><div class="in">
     <h1 tabindex="-1">Русский язык для репетитора</h1>
+    <p id="about" hidden>Правила, упражнения и уроки по&nbsp;шагам</p>
+    <div id="pic" aria-hidden="true" hidden><svg viewBox="0 0 360 196" fill="none" stroke="#222931" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(-166 0)"><path d="M194 198c0-34 14-48 36-51h38c22 3 36 17 36 51z" fill="#222931"/><path d="M238 128v20c4 10 19 10 23 0v-20z" fill="#fff0c8"/><path d="M229 146c6 20 36 20 42 0" stroke="#fff0c8" stroke-width="2.2"/><path d="M223 104c-8-3-10 14 1 14M276 104c8-3 10 14-1 14" fill="#fff0c8"/><path d="M224 90v18a26 28 0 0 0 52 0V90c-8-16-44-16-52 0z" fill="#fff0c8"/><path d="M221 103c-6-22 0-34 12-39l-3-8 13 4 5-9 8 7 11-5 1 10c14 5 17 20 11 40l-4-1c-1-8-3-12-6-16l-9 5-6-6-9 7-7-6-8 6-4-3c-2 4-2 8-2 14z" fill="#222931"/><circle cx="239" cy="106" r="2.4" fill="#222931" stroke="none"/><circle cx="261" cy="106" r="2.4" fill="#222931" stroke="none"/><path d="M235 98.5q4-3 8 0M257 98.5q4-3 8 0M250 107l2 8h-4" stroke-width="2.2"/><path d="M241 121h18c-1 11-17 11-18 0z" fill="#222931"/></g><g transform="translate(96 0)"><path d="M64 198c0-40 16-57 42-62h27c26 5 42 22 42 62z" fill="#222931"/><path d="M100 137h39l8 61H92z" fill="#fff0c8"/><path d="M108 116v22c4 10 19 10 23 0v-22z" fill="#fff0c8"/><path d="M100 137l-9 61M139 137l9 61"/><g transform="rotate(-7 120 126)"><circle cx="120" cy="25" r="13" fill="#222931"/><path d="M93 72v18a26.5 30 0 0 0 53 0V72c-8-18-45-18-53 0z" fill="#fff0c8"/><path d="M91 92C80 54 98 36 120 36s39 18 28 56l-4-2c0-13-6-24-22-32-14 6-25 16-27 32z" fill="#222931"/><g stroke-width="2.2"><circle cx="108" cy="89" r="8.5"/><circle cx="131" cy="89" r="8.5"/><path d="M116.5 88h6M119.5 93l2 8h-4"/></g><path d="M111 108q9 8 18 0"/><path d="M92 96v5M147 96v5" stroke="#fa9c60" stroke-width="5"/><path d="M104 91q4.5-5 9 0M126.5 91q4.5-5 9 0" stroke-width="2.2"/></g></g><g transform="translate(274 0)"><g transform="translate(0 0)"><path d="M22 160 18 122l5-9 6 8 1 39" fill="#fa9c60"/><path d="M23 113l3 5-5 2z" fill="#222931" stroke-width="1.5"/><path d="M34 160 40 128l7-7 3 9-6 30" fill="#fff0c8"/><path d="M14 158h38l-4 40H18z" fill="#222931"/></g></g><g transform="translate(50 146)"><rect width="68" height="60" rx="5" fill="#aeb765"/><path d="M10 1v58" stroke-width="1.5"/><path d="M27 26l9 10 18-20" stroke-width="4.5"/></g><g transform="translate(46 170)"><path d="M0 26C-5 16-4 5 2 1c5-3 14-4 14 0 0 4-4 4-7 6 5 5 5 12 4 19z" fill="#fff0c8"/></g><g transform="translate(122 170) scale(-1 1)"><path d="M0 26C-5 16-4 5 2 1c5-3 14-4 14 0 0 4-4 4-7 6 5 5 5 12 4 19z" fill="#fff0c8"/></g><path d="M256 58c5 8 7 17 6 26M266 54c6 10 8 21 7 32" stroke-width="1.8"/></svg></div>
+    <div id="pile" aria-hidden="true" hidden><svg viewBox="4 4 92 96" fill="none" stroke="#222931" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 80h89.2v22H5.4z" fill="#222931"/><path d="M17 89h48" stroke="#fff0c8" stroke-width="2"/><path d="M12 62h80v18H12z" fill="#fff0c8"/><path d="M79 62v18M73 62v18" stroke-width="2"/><path d="M8 46h74v16H8z" fill="#aeb765"/><path d="M22 46v16" stroke-width="2"/><g transform="translate(46 43.5)"><path d="M0-26c-5-5-20-5-21 9-1 12 9 19 15 19 3 0 4-1 6-1s3 1 6 1c6 0 16-7 15-19-1-14-16-14-21-9z" fill="#fa9c60"/><path d="M0-26c0-6 2-9 5-12"/><path d="M4-33c3-7 10-8 15-6-2 6-9 9-15 6z" fill="#aeb765" stroke-width="2.2"/><path d="M-14-15c0-4 2-6 5-6" stroke="#fff0c8" stroke-width="2.2"/></g></svg></div>
   </div></div>
   <main><div class="in who">
     <section aria-labelledby="who-h">
-      <div class="title"><h2 id="who-h">Ученики</h2><a class="bin" id="to-bin" href="#trash"></a></div>
+      <div class="title"><h2 id="who-h">Ученики</h2><a class="bin" id="to-bin" href="#trash" hidden></a></div>
       <div id="who-note" role="status"></div>
       <ul id="list"></ul>
+      <button class="again" id="add-open" hidden>Добавить ученика</button>
     </section>
-    <form class="add" id="add" autocomplete="off">
-      <label for="new-name">Добавить ученика</label>
+    <form class="add" id="add" autocomplete="off" hidden>
+      <label for="new-name" id="add-l">Добавить ученика</label>
       <div><input id="new-name" name="new-name" maxlength="60" placeholder="Имя" enterkeyhint="done"><button class="btn" id="add-go">Добавить</button></div>
-      <p class="err" id="add-err" role="alert" hidden></p>
       <p class="hint" id="kept">Достаточно имени. Этот список видите только вы.</p>
-      <p class="hint"><a href="#move">Перенести учеников между устройствами</a></p>
     </form>
+    <p class="err" id="add-err" role="alert" hidden></p>
+    <button class="link" id="add-no" hidden>Отмена</button>
+    <div class="foot" id="foot"><a href="#move" id="to-move"></a></div>
   </div></main>
 </div>
 
@@ -749,17 +800,25 @@ function choose(s){ current = s ? {id:s.id, name:s.name} : null; mem.set('rus-cu
 
 /* ---------- ученики: экран ---------- */
 const PEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19z"/></svg>';
+const SWAP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h15M15.5 5L19 8.5 15.5 12M20 15.5H5M8.5 12L5 15.5 8.5 19"/></svg>';
+const DROP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>';
 const BIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></svg>';
-let drawn = '';
+let drawn = '', adding = false;                  // adding: поле для имени открыли под списком
 function drawList(){
   const list = here(), n = binned().length, busy = !loaded && !students.length;
-  $('to-bin').innerHTML = BIN+'Корзина'+(n?': '+n:'');
+  const none = loaded && !list.length;
+  $('to-bin').innerHTML = BIN+'Корзина: '+n; $('to-bin').hidden = !n;
+  $('about').hidden = $('pic').hidden = !none || !!n; $('pile').hidden = busy || !$('pic').hidden;
+  const band = $('pic').closest('.band').classList; band.toggle('drawn', !$('pic').hidden); band.toggle('piled', !$('pile').hidden);
+  $('who-h').textContent = !none ? 'Ученики' : n ? 'Добавьте ученика' : 'Добавьте первого ученика';
+  $('add').hidden = !none && !adding; $('add').classList.toggle('first', none); $('add-l').classList.toggle('vh', none); $('add-no').hidden = none || !adding;
+  $('add-open').hidden = !loaded || none || adding;
+  $('to-move').textContent = none ? 'Перенести учеников с другого устройства' : 'Перенести учеников между устройствами';
   $('add-go').disabled = !loaded;
   $('who-note').innerHTML = slow
       ? '<p class="hint" style="margin:8px 0 16px">Список учеников пока не загрузился. Проверьте интернет. Правила можно <a href="#classes">открыть и без ученика</a>.</p>'
     : busy ? '<p class="hint" style="margin:8px 0">Загружаю список…</p>'
-    : undo && binned().some(s => s.id===undo.id) ? `<div class="note"><span>${esc(undo.name)}: в корзине</span><button class="link" data-back="${esc(undo.id)}">Вернуть</button></div>`
-    : !list.length ? '<p class="empty" style="margin:8px 0">Пока никого нет. Добавьте первого ученика.</p>' : '';
+    : undo && binned().some(s => s.id===undo.id) ? `<div class="note"><span>${esc(undo.name)}: в корзине</span><button class="link" data-back="${esc(undo.id)}">Вернуть</button></div>` : '';
   if (edit && list.some(s => s.id===edit.id) && document.activeElement?.id==='edit-name') return;
   const html = list.map(s => {
     const id = esc(s.id), n = esc(s.name);
@@ -781,10 +840,12 @@ $('add').addEventListener('submit', async e => {
   try {
     const s = await save.add(name);
     if (!students.some(x => x.id===s.id)) students.push(s);
-    undo = null; choose(s); if (!view) location.hash = 'classes';
+    undo = null; adding = false; choose(s); drawList(); if (!view) location.hash = 'classes';
   } catch { if (!box.value) box.value = name; fail(FAILED); }
 });
 $('new-name').addEventListener('input', () => fail());
+$('add-open').onclick = () => { adding = true; drawList(); $('new-name').focus(); };
+$('add-no').onclick = () => { adding = false; fail(); $('new-name').value = ''; drawList(); $('add-open').focus(); };
 $('list').addEventListener('click', async e => {
   const b = e.target.closest('[data-pick],[data-edit],[data-del],[data-cancel]'); if (!b) return;
   const d = b.dataset, of = id => students.find(s => s.id===id);
@@ -859,7 +920,7 @@ async function take(list){
 }
 function showMove(){
   show(`<div class="band"><div class="in"><h1 tabindex="-1">Перенос учеников</h1></div></div><main><div class="in"><div class="move">
-    <section><h2>С этого устройства</h2><p>Скопируйте список, откройте приложение на другом устройстве и вставьте его там на этой же странице. Перенесутся имена, классы, отметки о пройденном и начатый план урока.</p>
+    <section><h2>С этого устройства</h2><p>Скопируйте список, откройте приложение на другом устройстве и вставьте его там на этой же странице. Перенесутся имена, классы, отметки о пройденном и начатый урок.</p>
       <button class="btn" id="mv-copy">Скопировать список</button><p class="said" id="mv-copied" role="status"></p><textarea id="mv-out" aria-label="Список для переноса" readonly hidden></textarea></section>
     <section><h2>На это устройство</h2><p>Если ученик здесь уже есть, его отметки объединятся.</p>
       <label for="mv-in">Вставьте скопированный список</label><textarea id="mv-in" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
@@ -929,6 +990,7 @@ function showStub(g){
 function showClass(g, d){
   const by = d.parts.map(p => [p, d.topics.filter(t => t.section===p)]);
   const name = t => t.title;
+  fixing = '';
   show(`<div class="band"><div class="in"><h1 tabindex="-1">${g} класс</h1></div></div>
   <main><div class="in cols">
     <nav class="side" aria-label="Темы"><button class="mark-l" data-edit-marks hidden>Отметить пройденное</button><ul>${by.map(([p,ts],i) => `<li data-part="${i}"><button data-to="p${i}">${esc(p)}</button><ul>${ts.map(t => `<li><button data-to="t${t.id}">${esc(name(t))}</button></li>`).join('')}</ul></li>`).join('')}</ul></nav>
@@ -1058,7 +1120,9 @@ const aboutHtml = (kind, a, unit, sees) => {
 };
 const whyHtml = (key, why) => `<details class="why" data-why="${key}"${folded(key) ? '' : ' open'}><summary>В чём суть</summary>${paras(why)}</details>`;
 const howTo = how => `<div class="how"><h3>Как проводить</h3>${paras(how)}</div>`;
-const howHtml = (kind, a, unit, sees) => howTo(ABOUT[kind](a, UNIT[unit], sees).how);
+// В плане суть и проведение вместе, в одной подсказке: на шаг (t1, t4, t5) и на каждый тип упражнений (t-parse…). Каждая сворачивается сама по себе.
+const coach = (key, why, how) => `<details class="coach" data-why="${key}"${folded(key) ? '' : ' open'}><summary>Подсказка учителю</summary><h4>В чём суть</h4>${paras(why)}${how ? `<h4>Как проводить</h4>${paras(how)}` : ''}</details>`;
+const coachOf = (kind, a, unit, sees) => { const x = ABOUT[kind](a, UNIT[unit], sees); return coach('t-'+kind, x.why, x.how); };
 const tasks = {};
 const loadTasks = g => tasks[g] ??= grab(TASKS[g]).catch(e => { delete tasks[g]; throw e; });
 // Заполняет блок упражнений. Обычно файл уже загружен заранее.
@@ -1071,7 +1135,7 @@ async function fill(kind, g, id){
   if (!pane.isConnected || pane.innerHTML!==box) return pane;
   const sets = all?.[id]?.[kind];
   pane.innerHTML = sets
-    ? (plan ? howHtml : aboutHtml)(kind, all[id].about[kind], all[id].about.unit, all[id].about.sees)
+    ? (plan ? coachOf : aboutHtml)(kind, all[id].about[kind], all[id].about.unit, all[id].about.sees)
       + setsHtml(kind, sets.map(x => ({c:x.c, all:x.x.map(([say,why]) => ({say, q:x.q, why:why || x.a}))})), key, g, ruleOf(cache['done'+g], id))
     : `<p class="how" style="margin-bottom:16px">Упражнения не загрузились. Проверьте интернет и попробуйте ещё раз.</p><button class="btn" data-tab="${kind}" data-retry>Повторить</button>`;
   return pane;
@@ -1094,6 +1158,7 @@ function showRule(g, d, id){
   show(`<div class="rule"><div class="band"><div class="in"><p class="crumb"><span>${esc(t.title)}</span><b>Правило ${t.rules.findIndex(x => x.id===id)+1} из ${t.rules.length} в этой теме</b></p><h1 tabindex="-1">${word(r.title)}</h1><p class="of"><span>Сложность</span>${lv(r.level)}</p></div></div>
   <main><div class="in">
     <div class="say">${prose(r.text)}</div>
+    <div class="les" id="les" aria-live="polite"></div>
     <section class="ex"><h2>Типы упражнений</h2>
       <p class="lead-in">У каждого типа своя задача.</p>
       <div class="tabs" role="tablist" aria-label="Типы упражнений">${Object.entries(KINDS).map(([k,K],n) => `<button role="tab" id="tab-${k}" data-tab="${k}" aria-controls="pane-${k}" aria-selected="${!n}" tabindex="${n?-1:0}">${K.name}</button>`).join('')}</div>
@@ -1132,22 +1197,39 @@ function markHtml(s, key){
   if (m.s==='maybe') return `<span class="lead">${tick()}<span>возможно, пройдено ${date}</span></span>`+btn('done','Да, прошли')+btn('no','Нет, убрать');
   return `<span class="lead sure">${tick(true)}<span>${m.s==='known' ? 'уже знает' : 'пройдено '+date}</span></span>`+btn('no','Убрать галочку');
 }
+// Под текстом правила: взять его в урок или убрать оттуда. Открыто без ученика — добавлять некуда.
+const ruleHere = () => { const [,g,id] = view.match(/^rule-(\d+)-(.+)$/); return {g:+g, id, d:cache['done'+g]}; };
+function lesHtml(s){
+  if (!s) return current && !loaded ? '<span></span>' : '';
+  const {g, id, d} = ruleHere(), P = planOf(s, g, d), what = P.news.includes(id) ? 'разобрать новое' : P.past.includes(id) ? 'повторить пройденное' : '';
+  return what ? `<div><span><b>В уроке:</b> ${what}</span><button class="link" data-les="" aria-label="Убрать из урока">Убрать</button></div>`
+    : '<p>Добавить в урок</p><div><button class="again" data-les="news" aria-label="Добавить в урок как новое"><u>Как новое</u></button><button class="again" data-les="past" aria-label="Добавить в урок на повторение"><u>На повторение</u></button></div>';
+}
+function lesSet(to){
+  const s = me(), {g, id, d} = ruleHere(), key = view; if (!s) return;
+  const P = planOf(s, g, d), what = to || (P.news.includes(id) ? 'news' : 'past'), rest = P[what].filter(x => x!==id);
+  forget(); document.querySelector('.les+.err')?.remove();
+  storeRules({sid:s.id, g, d}, what, to ? [...rest, id] : rest).then(drawMarks).catch(() => {
+    if (view===key) $('les').insertAdjacentHTML('afterend', `<p class="err" role="alert">${FAILED}</p>`);
+  });
+}
 function put(el, html){                         // меняет только изменившееся и не теряет фокус
   if (el.was===html) return;
   const had = el.contains(document.activeElement);
   el.innerHTML = el.was = html;
-  if (had) el.querySelector('a,button,input')?.focus({preventScroll:true});
+  if (had) el.querySelector('summary,a,button,input')?.focus({preventScroll:true});
 }
 function drawMarks(){
   const s = me(), full = document.querySelector('.passed .mk'), tools = $('tools'), p = picking();
   if (full) put(full, markHtml(s, full.dataset.mark));
+  if ($('les')) put($('les'), lesHtml(s));
   if (tools){
     const g = +view.split('-')[1], d = cache['done'+g];
     if (d) for (const r of d.rules){ const el = document.querySelector(`[data-row="${r.id}"]`); if (el) put(el, rowHtml(s, g, r)); }
     put(tools, p ? '<p tabindex="-1">Нажимайте на правила, которые ученик уже знает. Ещё одно нажатие снимет галочку.</p>' : '');
     tools.hidden = !p; document.querySelectorAll('.mark-l').forEach(b => { b.hidden = !s || !!p; });
     if (d) put($('plan-card'), s && !p ? cardHtml(s, g, d) : '');
-    put($('tip'), s && !p && !mem.get('rus-tip') ? '<div class="tip"><p>Отмечайте пройденное: по этим отметкам составляется план урока.</p><button class="link" data-tip>Понятно</button></div>' : '');
+    put($('tip'), s && !p && hinted && !mem.get('rus-tip') ? '<div class="tip"><p>Отмечайте пройденное: по этим отметкам приложение подбирает идеи для урока.</p><button class="link" data-tip>Понятно</button></div>' : '');
   }
   drawBar();
 }
@@ -1275,11 +1357,12 @@ addEventListener('scroll', () => {
     if (el) step(el);
   }, 250);
 }, {passive:true});
-// Учитель сам свернул или раскрыл «В чём суть». Раскрыл — значит, читает: эту паузу не считаем.
+// Учитель сам свернул или раскрыл «В чём суть» или подсказку в плане. Раскрыл — значит, читает: эту паузу не считаем.
 $('v').addEventListener('toggle', e => {
   const kind = e.target.dataset?.why, open = e.target.open;
   if (!kind || open===!folded(kind)) return;    // так и было нарисовано, это не нажатие
   mem.set('rus-folded', (mem.get('rus-folded') || []).filter(k => k!==kind).concat(open ? [] : kind));
+  $('v').querySelectorAll(`[data-why="${kind}"]`).forEach(x => { x.open = open; });   // та же подсказка у других правил
   if (open && on){ on.p.at = 0; mem.set('rus-pace', pace); }
 }, true);
 addEventListener('pointerdown', () => { touched = Date.now(); }, {passive:true});
@@ -1288,21 +1371,19 @@ setInterval(() => {
   on.p.act += 5000; on.p.seen = Date.now(); judge();
 }, 5000);
 
-/* ---------- предлагаемый план урока ----------
+/* ---------- «Идеи для урока» и урок по шагам (в коде plan) ----------
    План лежит у ученика: {g, news:[…], past:[…], mix, met:[…], step, done:[…], go, at}. news — новые правила, их может не быть. past — что повторить. mix — правила для шага 4, null — те же, что в шаге 1.
    met — новые правила, которые открывали в шаге 2. done — шаги, после которых пошли дальше. */
 const MOST = 3;                                 // сколько прошлых правил предложить, дальше репетитор добавляет сам
 const STEPS = [
-  {name:'Повторить',
+  {name:'Повторить пройденное',
     why:['Когда ученик сам вспоминает правило, он запоминает его прочнее, чем если перечитает ещё раз. А вы сразу видите, что он помнит, а что забыл.'],
     how:['Прочитайте пример и задайте вопрос под ним. Пусть ученик ответит вслух и сам скажет правило. Потом нажмите «Показать правило» и сверьте ответ.',
       'Если он не вспомнил, прочитайте правило вместе и дайте ещё один пример.']},
-  {name:'Разобрать новое',
-    why:['Сначала ученик узнаёт само правило, потом видит, как оно работает в разных примерах. Когда он сравнивает примеры, он замечает правило, а не отдельные слова.'],
-    how:['Объясните правило, разберите примеры и дайте упражнение «Что общего». Если ученик уже всё понял, остальные примеры можно пропустить.']},
+  {name:'Разобрать новое'},                      // подсказки есть у самих упражнений
   {name:'Проверить понимание',
     why:['Пока ученик слушает объяснение, ему может казаться, что всё понятно. Но понять чужое объяснение ещё не значит справиться самому. На этих упражнениях видно, что его сбивает.']},
-  {name:'Смешать со старым',
+  {name:'Смешать с пройденным',
     why:['Когда все примеры на одно правило, ученик заранее знает, какое правило применять. В контрольной ему этого никто не подскажет. Здесь примеры идут вперемешку, и он каждый раз выбирает правило сам.'],
     how:['Читайте примеры подряд. Над каждым написано, какое это правило, но ученику его не называйте. Спросите: «Какое правило здесь поможет?» Когда он назовёт правило, пусть объяснит по нему пример. Потом нажмите «Показать ответ» и сверьте.',
       'Если он назвал не то правило, спросите: «Что в этом примере подсказывает ответ?»']},
@@ -1325,20 +1406,34 @@ function lineOf(s, g, d, skip = []){
   const c = s.course?.[g], top = datedOf(s, g, d).find(x => !skip.includes(x.r.id)), i = d.rules.findIndex(r => r.id===c?.line);
   return i<0 || top?.m.t>c.at ? top?.i ?? -1 : i;
 }
+// С чего начать с новым учеником: по одному распространённому правилу. В past следующее берём, если первое уже знакомо или стало новым.
+const START = {8:{news:'20-1', past:['4-7','3-3','6-3']}};
+// Темы о речи, тексте и стилях приложение само не предлагает, их добавляют вручную.
+const ASIDE = {8:['2','7','8','26','29','40']};
+const doneOf = (s, g, d) => datedOf(s, g, d).filter(x => x.m.s==='done').slice(0, MOST).map(x => x.r.id);
+function firstPast(s, g, d, news){
+  const a = (START[g]?.past || []).filter(id => ruleOf(d, id) && !news.includes(id)), id = a.find(id => !markOf(s, g+'-'+id)) || a[0];
+  return id ? [id] : [];
+}
 // Что предложить. Новое — то, с которого на прошлом уроке сняли галочку, иначе первое непройденное вниз по списку от места,
 // где остановились, а в конце класса — первое пропущенное. Повторить — последние пройденные.
 function suggest(s, g, d){
-  const free = r => r && !markOf(s, g+'-'+r.id);
-  const next = (s.course?.[g]?.again || []).map(id => ruleOf(d, id)).find(free) || d.rules.slice(Math.max(lineOf(s, g, d), 0)).find(free) || d.rules.find(free);
-  return {g, news:next ? [next.id] : [], past:datedOf(s, g, d).filter(x => x.m.s==='done').slice(0, MOST).map(x => x.r.id), mix:null, met:[], step:1, done:[], go:false, at:0};
+  const free = r => r && !markOf(s, g+'-'+r.id), next1 = r => free(r) && !ASIDE[g]?.includes(String(r.topic.id));
+  const line = lineOf(s, g, d), fresh = line<0 && !d.rules.some(r => !free(r));
+  const next = (s.course?.[g]?.again || []).map(id => ruleOf(d, id)).find(free) || fresh && ruleOf(d, START[g]?.news) || d.rules.slice(Math.max(line, 0)).find(next1) || d.rules.find(next1);
+  const news = next ? [next.id] : [], done = doneOf(s, g, d);
+  return {g, news, past:done.length ? done : firstPast(s, g, d, news), mix:null, met:[], step:1, done:[], go:false, at:0};
 }
 function planOf(s, g, d){
-  const p = s.plan; if (!p || p.g!==g) return suggest(s, g, d);
+  const p = s.plan, auto = suggest(s, g, d); if (!p || p.g!==g) return auto;
   const good = (a, not = []) => [...new Set(Array.isArray(a) ? a : [])].filter(id => ruleOf(d, id) && !not.includes(id));
   // В планах, начатых раньше, лежит одно правило в поле rule.
-  const news = p.news ? good(p.news) : ruleOf(d, p.rule) ? [p.rule] : suggest(s, g, d).news;
+  let news = p.news ? good(p.news) : ruleOf(d, p.rule) ? [p.rule] : auto.news;
+  // Правило выбрали на карточке, а потом отметили пройденным без плана: разбирать его уже не нужно.
+  if (!p.go && news.length) news = (all => all.length ? all : auto.news)(news.filter(id => !(markOf(s, g+'-'+id)?.t > p.at)));
   const step = Math.min(Math.max(+p.step||1, 1), STEPS.length);
-  return {g, news, past:good(p.past, news), mix:p.mix ? good(p.mix, news) : null, met:good(p.met),
+  const past = p.past ? good(p.past, news) : doneOf(s, g, d).length ? good(auto.past, news) : firstPast(s, g, d, news);
+  return {g, news, past, mix:p.mix ? good(p.mix, news) : null, met:good(p.met),
     step, done:(Array.isArray(p.done) ? p.done : STEPS.map((_,i) => i+1).slice(0, step-1)).filter(n => STEPS[n-1]), go:!!p.go, at:+p.at||0};
 }
 const mixed = P => P.mix || P.past;
@@ -1350,14 +1445,89 @@ const put1 = (sid, p, more) => chain = chain.catch(() => {}).then(() => save.pat
 const keepPlan = () => { const P = plan.P; P.at = Date.now(); put1(plan.sid, {...P}).catch(() => {}); };
 
 // Карточка над списком тем.
+let fixing = '';                                // «ученик-класс», чью карточку сейчас правят. Без этого значков на ней нет
+let hinted = !!mem.get('rus-hint');              // облачко у «Изменить» уже видели
+const seenHint = () => { hinted = true; mem.set('rus-hint', true); };
+let gone = null;                                // убранное крестиком, ещё можно вернуть: {key, ids:{news, past} — как стояли, out:Set, met, timer}
 function cardHtml(s, g, d){
-  const P = planOf(s, g, d), n = P.news.length, back = ended?.sid===s.id && ended;
-  const list = (ids, rest) => `<ul>${ids.map(id => ruleOf(d, id)).map(r => `<li>${word(r.title)+within(r)}</li>`).join('')}${rest ? `<li>и ещё ${rest}</li>` : ''}</ul>`;
-  return (back ? `<div class="note over" role="status"><span>${back.plan.news.some(id => P.news.includes(id)) ? 'Урок закончен. Новое правило не отмечено пройденным, поэтому оно снова в плане.' : 'Урок закончен. Ниже уже следующий план.'}</span><button class="link" data-unend>Вернуть план</button></div>` : '')+
-  `<section class="plan-card" aria-labelledby="pc-h"><h2 id="pc-h">Предлагаемый план урока</h2>
-  <div class="pc-g"><h3>Разобрать новое</h3>${n ? (n>3 ? list(P.news.slice(0,2), n-2) : list(P.news)) : `<p>${suggest(s, g, d).news.length ? 'На этом уроке нового правила нет' : 'Все правила уже отмечены, выберите сами'}</p>`}</div>
-  ${P.past.length ? `<details class="pc-g"><summary class="pc-l"><h3>Повторить</h3><span>${some(P.past.length)}</span></summary>${list(P.past)}</details>` : '<div class="pc-g none"><h3>Повторить</h3><p>Можно выбрать в плане</p></div>'}
-  <div class="acts"><a class="btn" href="#plan-${g}">${P.go ? `Продолжить: шаг ${P.step} из ${STEPS.length}` : 'Открыть'}</a>${P.go ? '<button class="link" data-end>Закончить урок</button>' : ''}</div></section>`;
+  const P = planOf(s, g, d), n = P.news.length, back = ended?.sid===s.id && ended, cut = gone?.key===s.id+'-'+g && gone, fix = fixing===s.id+'-'+g;
+  const plus = (what, name) => !fix ? '' : `<button class="again" data-swap="${what}" aria-label="Добавить правило: ${name}">Добавить</button>`;
+  // Крестик нужен, только когда есть из чего убирать. Убранное правило стоит на своём месте, пока его можно вернуть.
+  const list = (ids, what) => {
+    const were = cut && cut.ids[what] || [], rows = [...were.filter(id => ids.includes(id) || cut.out.has(id) && ![...P.news, ...P.past].includes(id)), ...ids.filter(id => !were.includes(id))];
+    return `<ul>${rows.map(id => ruleOf(d, id)).map(r => {
+      const t = esc(r.title), ico = (on, name, svg) => `<button class="ico" ${on} aria-label="${name}: ${t}" title="${name}">${svg}</button>`;
+      if (!fix) return `<li><span>${word(r.title)+within(r)}</span></li>`;
+      return ids.includes(r.id) ? `<li><span>${word(r.title)+within(r)}</span>${ico(`data-swap="${what}" data-out="${r.id}"`, 'Заменить', SWAP)}${ids.length>1 ? ico(`data-drop="${r.id}"`, 'Убрать', DROP) : ''}</li>`
+        : `<li class="gone"><span>${word(r.title)}<small>Убрано из урока</small></span><button class="link" data-undrop="${r.id}" aria-label="Вернуть: ${t}">Вернуть</button></li>`;
+    }).join('')}</ul>`;
+  };
+  return (back ? `<div class="note over" role="status"><span>${back.plan.news.some(id => P.news.includes(id)) ? 'Урок закончен. Новое правило не отмечено пройденным, поэтому оно снова в идеях для урока.' : 'Урок закончен. Ниже идеи для следующего.'}</span><button class="link" data-unend>Вернуть урок</button></div>` : '')+
+  `<section class="plan-card" aria-labelledby="pc-h"><h2 id="pc-h">Идеи для урока</h2>
+  <div class="pc-g"><h3>Повторить пройденное</h3>${P.past.length ? list(P.past, 'past') : '<p>На этом уроке повторения нет</p>'}${plus('past', 'на повторение')}</div>
+  <div class="pc-g"><h3>Разобрать новое</h3>${n ? list(P.news, 'news') : `<p>${suggest(s, g, d).news.length ? 'На этом уроке нового правила нет' : 'Больше нечего предложить, выберите сами'}</p>`}${plus('news', 'новое')}</div>
+  <div class="acts">${fix ? '<button class="btn" data-fix="">Готово</button>' : `<a class="btn" href="#plan-${g}">${P.go ? `Продолжить: шаг ${P.step} из ${STEPS.length}` : 'Открыть урок'}</a><p><button class="link quiet" data-fix="1" aria-label="Изменить идеи для урока">Изменить</button>${P.go ? '<button class="link" data-end>Закончить урок</button>' : ''}</p>${hinted ? '' : '<div class="bub" role="note"><span>Можно выбрать другие идеи</span><button class="link" data-hint>ОК</button></div>'}`}</div></section>`;
+}
+// «Изменить» и «Готово». Значки проявляются один раз, строка за строкой. Нажимать на них можно сразу.
+function fixCard(yes){
+  const box = $('plan-card'), s = me(), g = view.split('-')[1]; if (!s) return;
+  const draw = q => { const had = box.contains(document.activeElement); drawMarks(); if (had) box.querySelector(q)?.focus({preventScroll:true}); };
+  if (!yes){
+    fixing = ''; forget();
+    box.querySelector('.plan-card').classList.add('fade');
+    return setTimeout(draw, 130, '[data-fix]');
+  }
+  fixing = s.id+'-'+g; seenHint(); draw('.ico,.again');
+  const card = box.querySelector('.plan-card'), rows = card.querySelectorAll('li');
+  rows.forEach((li,i) => li.style.setProperty('--w', Math.round(i*Math.min(50, 240/rows.length))+'ms'));
+  card.classList.add('wave');
+}
+// Правила сменили на карточке.
+function cardSet(h, what, ids, focus){
+  const s = students.find(x => x.id===h.sid); if (!s) return;
+  const added = ids.find(id => !planOf(s, h.g, h.d)[what].includes(id)), box = $('plan-card');
+  if (!focus) forget();
+  storeRules(h, what, ids, added).then(() => {
+    if (box.contains(document.activeElement)) box.querySelector(focus || (fixing ? added ? `[data-out="${added}"]` : `[data-swap="${what}"]:not([data-out])` : '[data-fix]'))?.focus({preventScroll:true});
+  }).catch(() => {
+    forget(); drawMarks();
+    box.querySelector('.acts')?.insertAdjacentHTML('beforebegin', `<p class="err" role="alert">${FAILED}</p>`);
+  });
+}
+// Сохранить правила урока. Пока урок не начали, запоминаем только то, что выбрали сами: null значит «как предложит приложение».
+function storeRules({sid, g, d}, what, ids, added){
+  const s = students.find(x => x.id===sid), P = planOf(s, g, d), auto = suggest(s, g, d);
+  setRules(P, what, ids);
+  if (what==='news' && gone?.met.includes(added)) P.met.push(added);
+  const own = (a, b) => a.join()===b.join() ? null : a, news = own(P.news, auto.news), past = what==='news' && !(s.plan?.g===g && s.plan.past) ? null : own(P.past, planOf({...s, plan:{...auto, news:P.news, past:null, at:Date.now()}}, g, d).past);
+  return put1(sid, P.go ? {...P, at:Date.now()} : news || past ? {...auto, rule:null, news, past, at:Date.now()} : null);
+}
+function setRules(P, what, ids){
+  const same = (a, c) => [...a].sort().join()===[...c].sort().join(), old = a => a.filter(x => !P.news.includes(x));
+  if (what==='mix'){ P.mix = same(ids, P.past) ? null : ids; return; }
+  P[what] = ids;
+  // Новое правило не повторяют на том же уроке.
+  if (what==='news'){ P.past = old(P.past); P.mix &&= old(P.mix); P.met = P.met.filter(x => ids.includes(x)); }
+  else if (P.mix && same(P.mix, ids)) P.mix = null;
+}
+// Крестик на карточке и «Вернуть», которое потом само пропадает.
+function forget(){ clearTimeout(gone?.timer); gone = null; }
+function fade(){
+  if (document.querySelector('[data-undrop]:focus-visible')) return gone.timer = setTimeout(fade, 3000);
+  forget(); drawMarks();
+}
+function cardDrop(h, id, undo){
+  const key = h.sid+'-'+h.g, {P} = h;
+  if (undo){
+    const what = gone?.key===key && Object.keys(gone.ids).find(k => gone.ids[k].includes(id)); if (!what) return;
+    gone.out.delete(id);
+    return cardSet(h, what, [...gone.ids[what].filter(x => x===id || P[what].includes(x)), ...P[what].filter(x => !gone.ids[what].includes(x))], `[data-drop="${id}"]`);
+  }
+  const what = P.news.includes(id) ? 'news' : 'past'; if (P[what].length<2) return;
+  if (gone?.key!==key) forget();
+  gone ??= {key, ids:{}, out:new Set(), met:P.met}; gone.ids[what] ??= P[what]; gone.out.add(id);
+  clearTimeout(gone.timer); gone.timer = setTimeout(fade, 8000);
+  cardSet(h, what, P[what].filter(x => x!==id), `[data-undrop="${id}"]`);
 }
 
 function showPlan(g, d){
@@ -1365,12 +1535,12 @@ function showPlan(g, d){
   if (!s){
     plan = null;
     if (loaded) return location.replace('#class-'+g);
-    return show('<div class="band"><div class="in"><h1 tabindex="-1">Предлагаемый план урока</h1></div></div><main><div class="in"><p role="status">Загружаю список учеников…</p></div></main>');
+    return show('<div class="band"><div class="in"><h1 tabindex="-1">Урок по шагам</h1></div></div><main><div class="in"><p role="status">Загружаю список учеников…</p></div></main>');
   }
   plan = {sid:s.id, g, d, P:planOf(s, g, d), seen:new Set(), rest:{old:{}}, open:{}, kept:{}};
   spare = {};
-  show(`<div class="rule"><div class="band"><div class="in"><h1 tabindex="-1">Предлагаемый план урока</h1><p>Любой шаг можно пропустить, а правила можно заменить, добавить или убрать.</p></div></div>
-  <main><div class="in"><ol class="steps">${STEPS.map((S,i) => `<li class="stp" id="step-${i+1}"><h2><button data-step="${i+1}" aria-expanded="false" aria-controls="in-${i+1}"><b>${i+1}</b><span>${S.name}<small></small></span></button></h2><div class="body ex" id="in-${i+1}" hidden></div></li>`).join('')}</ol>
+  show(`<div class="rule"><div class="band"><div class="in"><h1 tabindex="-1">Урок по шагам</h1><p>Любой шаг можно пропустить, а правила можно заменить, добавить или убрать.</p></div></div>
+  <main><div class="in"><ol class="steps">${STEPS.map((S,i) => `<li class="stp" id="step-${i+1}"><h2><button data-step="${i+1}" aria-expanded="false" aria-controls="in-${i+1}"><b>${i+1}</b><span>${S.name}</span><small></small></button></h2><div class="body ex" id="in-${i+1}" hidden></div></li>`).join('')}</ol>
   <div class="fin"><a class="btn no" href="#class-${g}">Назад</a><button class="btn no" data-end>Закончить урок</button></div></div></main></div>`);
   $('way').hidden = false;
   $('way').innerHTML = `<div><div class="in"><div class="line"><i></i><i></i>${STEPS.map((S,i) => `<button data-way="${i+1}" style="--p:${i*25}%;left:${i*25}%;translate:-${i*25}%"></button>`).join('')}</div><p class="where"></p></div></div>`;
@@ -1409,14 +1579,17 @@ function drawWhere(){
 let moving = 0;
 addEventListener('scroll', () => { if (plan && !moving) moving = requestAnimationFrame(() => { moving = 0; if (plan) drawWhere(); }); }, {passive:true});
 $('way').addEventListener('click', e => { const b = e.target.closest('[data-way]'); if (b && plan) openStep(+b.dataset.way, true); });
+// Под свёрнутым шагом видно, что в нём будет. Новые правила названы один раз, во втором шаге.
 function gists(){
-  const {P} = plan, k = P.news.length, n = mixed(P).length, skip = 'нового правила нет, шаг можно пропустить';
-  [P.past.length ? some(P.past.length) : 'выберите, что повторить',
-    k ? some(k) : 'на этом уроке нового правила нет',
-    k ? some(k) : skip,
-    k+n<2 ? 'выберите, что повторить' : some(k+n),
-    k ? some(k) : skip]
-    .forEach((t,i) => { $('step-'+(i+1)).querySelector('h2 span').innerHTML = `${nameOf(i)}<small>${t}</small>`; });
+  const {P, d} = plan, k = P.news.length, n = mixed(P).length, names = ids => ids.map(id => `<i class="r">${word(ruleOf(d, id).title)}</i>`).join('');
+  const say = t => `<i>${t}</i>`, kinds = (...a) => say(`${a.length>1 ? 'Упражнения' : 'Упражнение'}: ${a.map(x => `«${KINDS[x].name.replace(' ', ' ')}»`).join(', ')}`), skip = say('Нового правила нет, шаг можно пропустить');
+  const fresh = k>1 ? 'Новые правила' : k ? 'Новое правило' : 'Пройденные правила', old = !k || !n ? '' : n>1 ? ' с пройденными' : ' с пройденным';
+  [P.past.length ? names(P.past) : say('Выберите, что повторить'),
+    k ? names(P.news)+kinds('parse', 'common') : say('На этом уроке нового правила нет'),
+    k ? kinds('error', 'trap') : skip,
+    say(k+n<2 ? 'Выберите, что повторить' : `${fresh} вперемешку${old}`),
+    k ? say(`Ученик сам объясняет ${k>1 ? 'новые правила' : 'новое правило'}`) : skip]
+    .forEach((t,i) => { const b = $('step-'+(i+1)).querySelector('[data-step]'); b.querySelector('span').textContent = nameOf(i); b.querySelector('small').innerHTML = t; });
 }
 function openStep(n, move){
   const P = plan.P;
@@ -1445,7 +1618,8 @@ const tally = (text, n, what) => `<p class="tally"><span>${text}: <b>${n}</b></s
 const exHead = k => `<h3 class="kind" data-part="Упражнение «${KINDS[k].name}»">Упражнение «${KINDS[k].name}»</h3>`;
 function drawStep(n){
   const {P, d, g, rest, open, kept} = plan, S = STEPS[n-1], box = $('in-'+n), k = P.news.length, s = me();
-  const why = whyHtml('s'+n, S.why), how = S.how ? howTo(S.how) : '';
+  // tip — подсказка к шагу, why — только его суть, когда проводить нечего.
+  const tip = S.why ? coach('t'+n, S.why, S.how) : '', why = S.why ? coach('t'+n, S.why) : '';
   // Без нового правила шаги 3 и 5 пустые, кнопка ведёт мимо них.
   const next = k ? n+1 : n===2 ? 4 : n===4 ? 6 : n+1, onward = next<=STEPS.length ? `<button class="btn" data-step="${next}" data-go>Дальше: ${nameOf(next-1)}</button>` : '';
   let html = '';
@@ -1453,26 +1627,27 @@ function drawStep(n){
     const none = !d.rules.some(x => markOf(s, g+'-'+x.id)?.s==='done');
     html = !P.past.length
       ? why+pickup(`${none ? 'Пройденных правил пока нет. ' : ''}Если вы занимались с учеником раньше, выберите правила, которые он уже проходил. Если повторять нечего, переходите к новому правилу.`, 'past', 'Выбрать, что повторить')
-      : why+how+tally('Старых правил', P.past.length, 'past')+`<ol class="olds">${P.past.map(id => {
+      : tip+tally('Правил для повторения', P.past.length, 'past')+`<ol class="olds">${P.past.map(id => {
         const x = ruleOf(d, id), [,ex,because,ask] = x.about.parse, m = markOf(s, g+'-'+id);
         rest.old[id] ??= [...x.ex, ...x.ex.flatMap(e => (e.more || []).slice(0,1))].filter(e => e.say!==ex);
         return `<li data-rule="${id}"><div class="tt"><h3>${word(x.title)}${within(x)}</h3>${m?.s==='done' ? `<span class="ok">пройдено ${day(m.t)}</span>` : ''}<button class="link" data-swap="past" data-out="${id}" aria-label="Заменить: ${esc(x.title)}">Заменить</button></div>
         <div class="more" aria-live="polite">${tryHtml('ск'.includes(x.about.unit) || !/\s/.test(ex) ? cap(ex) : dot(ex), ask, see(`<p class="a">${rich(because)}</p><div class="say">${prose(x.text)}</div>`))}</div><button class="again" data-old="${id}" aria-label="Ещё пример: ${esc(x.title)}">Ещё пример</button></li>`;
       }).join('')}</ol>`;
   } else if (n!==4 && !k) html = why+pickup(n!==2 ? `На этом уроке нет нового правила, поэтому ${n===3 ? 'проверять' : 'объяснять'} здесь нечего. Этот шаг можно пропустить.`
-    : suggest(s, g, d).news.length ? 'На этом уроке нет нового правила. Можно идти дальше или выбрать, что разобрать.' : 'Все правила уже отмечены. Выберите правило, которое хотите разобрать.', 'news', 'Выбрать новое правило');
-  else if (n<4) html = why+how+(n===2 ? tally('Новых правил', k, 'news') : '')+`<div class="nrs">${P.news.map(id => `<section class="nr" data-rule="${id}"><h3></h3><div></div></section>`).join('')}</div>`;
+    : suggest(s, g, d).news.length ? 'На этом уроке нет нового правила. Можно идти дальше или выбрать, что разобрать.' : 'Больше нечего предложить. Выберите правило, которое хотите разобрать.', 'news', 'Выбрать новое правило');
+  else if (n<4) html = (n===2 ? tally('Новых правил', k, 'news') : '')+`<div class="nrs">${P.news.map(id => `<section class="nr" data-rule="${id}"><h3></h3><div></div></section>`).join('')}</div>`;
   else if (n===4){
     const ids = [...P.news, ...mixed(P)];
     if (ids.length>1){
       rest.mix = mixOf(d, rest.ids = ids);
-      html = why+how+`<div class="with"><h3>Какие правила здесь встретятся</h3><ul>${ids.map(id => ruleOf(d, id)).map(x => `<li>${word(x.title)}${within(x)}</li>`).join('')}</ul><button class="link" data-swap="mix">Добавить или убрать</button></div>
+      html = tip+`<div class="with"><h3>Какие правила здесь встретятся</h3><ul>${ids.map(id => ruleOf(d, id)).map(x => `<li>${word(x.title)}${within(x)}</li>`).join('')}</ul><button class="link" data-swap="mix">Добавить или убрать</button></div>
       <div class="mixed more" aria-live="polite">${rest.mix.splice(0, Math.max(6, ids.length)).map(mixHtml).join('')}</div>${rest.mix.length ? '<button class="again" data-mixed style="margin-left:-12px">Ещё пример</button>' : ''}`;
     } else html = why+pickup('Чтобы примеры шли вперемешку, нужно хотя бы два правила. Если повторять пока нечего, этот шаг можно пропустить.', 'mix', 'Выбрать, что повторить');
-  } else html = why+how+P.news.map(id => ruleOf(d, id)).map(r => `<div class="new-r"><h3>${word(r.title)}${within(r)}</h3>${see(`<div class="say">${prose(r.text)}</div>`)}</div>`).join('');
+  } else html = tip+P.news.map(id => ruleOf(d, id)).map(r => `<div class="new-r"><h3>${word(r.title)}${within(r)}</h3>${see(`<div class="say">${prose(r.text)}</div>`)}</div>`).join('');
   box.innerHTML = html+onward;
   // Правила, которые остались в плане, сохраняют открытые примеры.
   box.querySelectorAll('[data-rule]').forEach(x => { const key = n+'|'+x.dataset.rule; if (kept[key]) x.replaceWith(kept[key]); else kept[key] = x; });
+  box.querySelectorAll('[data-why]').forEach(x => { x.open = !folded(x.dataset.why); });
   if (k && (n===2 || n===3)) openRule(n, P.news.includes(open[n]) ? open[n] : P.news[0]);
 }
 // Шаги 2 и 3: у каждого нового правила свой раздел. Если правил несколько, открыт один раздел, остальные свёрнуты.
@@ -1488,7 +1663,7 @@ function openRule(n, id){
     if (!box.firstChild) box.innerHTML = n===2
       ? `<p class="lvl" data-part="Объяснение"><span class="hint">Сложность</span>${lv(r.level)}<button class="link" data-swap="news" data-out="${own}" aria-label="Заменить: ${esc(r.title)}">Заменить</button></p>
         <div class="say">${prose(r.text)}</div>
-        ${exHead('parse')}<div class="pane" id="pane-parse-${own}">${howHtml('parse', r.about.parse, r.about.unit)+parseSets(g, r, 'parse-'+own)}</div>
+        ${exHead('parse')}<div class="pane" id="pane-parse-${own}">${coachOf('parse', r.about.parse, r.about.unit)+parseSets(g, r, 'parse-'+own)}</div>
         ${exHead('common')}<div class="pane" id="pane-common-${own}"></div>`
       : ['error','trap'].map(k => `${exHead(k)}<div class="pane" id="pane-${k}-${own}"></div>`).join('');
     if (n===2 && !P.met.includes(own)) P.met = [...P.met, own];
@@ -1588,7 +1763,14 @@ $('over').addEventListener('click', e => {
 function planClick(e){
   const at = q => e.target.closest(q); let b;
   if (at('[data-end]')) return askEnd(), true;
+  if (at('[data-hint]')){ seenHint(); drawMarks(); $('plan-card').querySelector('[data-fix]').focus({preventScroll:true}); return true; }
+  if (b = at('[data-fix]')) return fixCard(!!b.dataset.fix), true;
   if (at('[data-unend]')){ const x = ended; ended = null; put1(x.sid, x.plan, {course:{...me()?.course, [x.g]:x.course}}).catch(() => { ended = x; }).finally(drawMarks); return true; }
+  if (b = at('#plan-card :is([data-swap],[data-drop],[data-undrop])')){
+    const s = me(), g = +view.split('-')[1], d = cache['done'+g], {swap, out, drop, undrop} = b.dataset, h = s && d && {card:true, sid:s.id, g, d, P:planOf(s, g, d)};
+    if (h) swap ? openPicker(swap, out, h) : cardDrop(h, drop || undrop, !!undrop);
+    return true;
+  }
   if (!plan) return false;
   if (b = at('[data-step]')){
     const n = +b.dataset.step, close = b.getAttribute('aria-expanded')==='true';
@@ -1612,43 +1794,50 @@ function planClick(e){
 }
 
 /* ---------- план: выбор правил ----------
-   news, past и mix — сколько угодно правил галочками. Если меняют одно новое правило, его выбирают одним нажатием. */
-let pk = null;                                  // {what, on:Set, was:[…], out, one}
+   Галочками отмечают сколько угодно правил, у тех, что уже в плане, их можно снять. На карточке (add) кнопка говорит, сколько добавится или уберётся.
+   Заменить одно правило out: новое выбирают одним нажатием. */
+let pk = null;                                  // {what, on:Set, was:[…], out, one, add, h}; h — открытый план или карточка {card, sid, g, d, P}
 const plain = t => t.toLowerCase().replace(/ё/g, 'е');
-function openPicker(what, out){
-  const P = plan.P, one = what==='news' && !!out, now = one ? [] : [...(what==='mix' ? mixed(P) : P[what])];
-  pk = {what, on:new Set(now.filter(id => id!==out)), was:now, out, one};
-  $('pk').innerHTML = `<div class="pk-top"><div><h2 id="pk-h" tabindex="-1">${one ? 'Новое правило' : what==='news' ? 'Новые правила' : 'Что повторить'}</h2><button class="link" data-pk="">${one ? 'Закрыть' : 'Отмена'}</button></div><input type="search" id="pk-q" aria-label="Найти тему или правило" placeholder="Найти тему или правило" autocomplete="off" enterkeyhint="search"></div>
+function openPicker(what, out, h = plan){
+  const {P, d} = h, one = !!out, all = what==='mix' ? mixed(P) : P[what], add = !one && (!!h.card || !all.length), was = one ? [] : [...all];
+  pk = {what, on:new Set(was), was, out, one, add, h};
+  $('pk').innerHTML = `<div class="pk-top"><div><h2 id="pk-h" tabindex="-1">${one ? 'Заменить правило' : !add ? 'Добавить или убрать правила' : what==='news' ? 'Добавить новые правила' : what==='past' ? 'Добавить на повторение' : 'Добавить правила'}</h2><button class="link" data-pk="">${one ? 'Закрыть' : 'Отмена'}</button></div>${one ? `<p class="pk-now"><span>Вместо: ${word(ruleOf(d, out).title)}</span><button class="link" data-pk="out">Убрать из урока</button></p>` : ''}<input type="search" id="pk-q" aria-label="Найти тему или правило" placeholder="Найти тему или правило" autocomplete="off" enterkeyhint="search"></div>
   <div class="pk-list" id="pk-list"></div>${one ? '' : '<div class="pk-bar"><p role="status"></p><button class="btn" data-pk="ok">Готово</button></div>'}`;
   drawPicker(''); $('pk').showModal(); $('pk-h').focus(); $('pk-list').scrollTop = 0;
-  if (one) $('pk-list').querySelector('[open]')?.scrollIntoView({block:'center'});
+  if (one) return $('pk-list').querySelector('[open]')?.scrollIntoView({block:'center'});
+  const first = $('pk-list').querySelector(':checked')?.closest('label');
+  first?.closest('details').scrollIntoView(); first?.scrollIntoView({block:'nearest'});
 }
 function drawPicker(query){
-  const {d, g, P} = plan, {what, on, was, out, one} = pk, s = me(), q = plain(query.trim());
-  const row = (r, up) => {
-    const m = markOf(s, g+'-'+r.id), taken = r.id!==out && (one || what!=='news') && P.news.includes(r.id);
-    const small = up ? esc(r.topic.title) : r.id===out && one ? 'сейчас в плане' : taken ? 'новое правило этого урока' : !m ? '' : m.s==='known' ? 'уже знает' : m.s==='done' ? 'пройдено '+day(m.t) : `прошли ${day(m.t)}?`;
+  const {what, on, was, out, one, h:{d, g, P}} = pk, s = me(), q = plain(query.trim());
+  const row = r => {
+    const m = markOf(s, g+'-'+r.id), fresh = P.news.includes(r.id);
+    const taken = r.id!==out && (one || what!=='news') && (fresh || one && what==='past' && P.past.includes(r.id));
+    const small = r.id===out ? 'сейчас выбрано' : taken ? (fresh && what!=='news' ? 'новое правило этого урока' : 'уже выбрано') : !m ? '' : m.s==='known' ? 'уже знает' : m.s==='done' ? 'пройдено '+day(m.t) : `прошли ${day(m.t)}?`;
     const text = `<span>${word(r.title)}${small ? `<small>${small}</small>` : ''}</span>${lv(r.level)}`;
     return one ? `<button class="take" data-take="${r.id}"${taken ? ' disabled' : ''}>${text}</button>`
       : `<label class="pick"><input class="vh" type="checkbox" data-id="${r.id}"${on.has(r.id) ? ' checked' : ''}${taken ? ' disabled' : ''}><i class="v" aria-hidden="true"></i>${text}</label>`;
   };
-  const near = what==='news' ? ruleOf(d, out || P.news[0] || suggest(s, g, d).news[0])?.topic.id : '';
-  const top = !q && was.length ? `<h3>Сейчас в плане</h3>${was.map(id => row(ruleOf(d, id), true)).join('')}` : '';
+  const near = out || what==='news' ? ruleOf(d, out || P.news[0] || suggest(s, g, d).news[0])?.topic.id : '';
   const list = d.parts.map(p => {
     const ts = d.topics.filter(t => t.section===p).map(t => {
       const all = !q || plain(t.title).includes(q), rs = d.rules.filter(r => r.topic.id===t.id && (all || plain(r.title).includes(q)));
-      return rs.length ? `<details${q || t.id===near ? ' open' : ''}><summary>${esc(t.title)}</summary>${rs.map(r => row(r)).join('')}</details>` : '';
+      return rs.length ? `<details${q || t.id===near || rs.some(r => was.includes(r.id) || on.has(r.id)) ? ' open' : ''}><summary>${esc(t.title)}</summary>${rs.map(r => row(r)).join('')}</details>` : '';
     }).join('');
     return ts && `<h3>${esc(p)}</h3>${ts}`;
   }).join('');
-  $('pk-list').innerHTML = top+list || '<p style="padding:18px 0">Ничего не нашлось. Попробуйте другое слово.</p>';
+  $('pk-list').innerHTML = list || '<p style="padding:18px 0">Ничего не нашлось. Попробуйте другое слово.</p>';
   countPicker();
 }
 function countPicker(){
-  if (pk.one) return;
-  const n = pk.on.size;
-  $('pk').querySelectorAll('[data-id]').forEach(x => { x.checked = pk.on.has(x.dataset.id); });
-  $('pk').querySelector('.pk-bar p').textContent = n ? `Выбрано: ${n}` : pk.what==='news' ? 'Урок без нового правила' : 'Ничего не выбрано';
+  const {what, on, was, one, add} = pk; if (one) return;
+  const n = on.size, more = [...on].filter(x => !was.includes(x)).length, less = was.filter(x => !on.has(x)).length;
+  const many = what==='news' && n>3 && (more || !add), ok = $('pk').querySelector('.pk-bar .btn');
+  $('pk').querySelectorAll('[data-id]:enabled').forEach(x => { x.checked = on.has(x.dataset.id); });
+  ok.disabled = add && !more && !less; ok.textContent = !add || more && less ? 'Готово' : less ? 'Убрать '+some(less) : more ? 'Добавить '+some(more) : 'Добавить';
+  const none = what==='news' ? 'Урок без нового правила' : 'Ничего не выбрано', hint = was.length ? 'Поставьте или снимите галочки' : 'Отметьте одно или несколько правил';
+  $('pk').querySelector('.pk-bar p').innerHTML = (add ? (!more && !less ? hint : n ? '' : none) : n ? `Выбрано: ${n}` : none)
+    +(many ? '<small>За один урок столько может быть трудно усвоить</small>' : '');
 }
 $('pk').addEventListener('input', e => { if (e.target.id==='pk-q'){ drawPicker(e.target.value); $('pk-list').scrollTop = 0; } });
 $('pk').addEventListener('change', e => {
@@ -1658,29 +1847,21 @@ $('pk').addEventListener('change', e => {
 $('pk').addEventListener('click', e => {
   if (e.target===$('pk')) return $('pk').close();
   const b = e.target.closest('[data-pk],[data-take]'); if (!b) return;
-  const {what, on, was, out} = pk, P = plan.P, now = P.step, take = b.dataset.take;
+  const {what, on, was, out, h} = pk, take = b.dataset.take;
   $('pk').close();
-  if (take){
-    if (take===out) return;
-    P.news = P.news.map(x => x===out ? take : x);
-    for (const k in plan.open) if (plan.open[k]===out) plan.open[k] = take;
-    return newsSet(now);
-  }
-  if (!b.dataset.pk) return;
+  if (take ? take===out : !b.dataset.pk) return;
   // Замена встаёт на место старого правила.
   const more = [...on].filter(x => !was.includes(x));
-  const ids = [...was.map(x => on.has(x) ? x : more.shift()).filter(Boolean), ...more], same = (a, c) => [...a].sort().join()===[...c].sort().join();
-  if (what==='news'){ if (ids.join()!==P.news.join()){ P.news = ids; newsSet(now); } return; }
-  if (what==='past'){ P.past = ids; if (P.mix && same(P.mix, ids)) P.mix = null; }
-  else P.mix = same(ids, P.past) ? null : ids;
-  keepPlan(); redraw(what==='past' ? [1,3,4] : [3,4], now);
+  const ids = out ? h.P[what].map(x => x===out ? take : x).filter(Boolean) : [...was.map(x => on.has(x) ? x : more.shift()).filter(Boolean), ...more];
+  if (h.card) return cardSet(h, what, ids);
+  const {P} = plan, now = P.step;
+  if (what==='news'){
+    if (ids.join()===P.news.join()) return;
+    if (take) for (const k in plan.open) if (plan.open[k]===out) plan.open[k] = take;
+  }
+  setRules(P, what, ids);
+  keepPlan(); redraw(what==='news' ? [1,2,3,4,5] : what==='past' ? [1,3,4] : [3,4], now);
 });
-// Новое правило не повторяют на том же уроке.
-function newsSet(now){
-  const {P} = plan, old = a => a.filter(x => !P.news.includes(x));
-  P.past = old(P.past); P.mix &&= old(P.mix); P.met = P.met.filter(x => P.news.includes(x));
-  keepPlan(); redraw([1,2,3,4,5], now);
-}
 
 // Запас закончился. Пробуем дополнительные примеры: если они не загрузились, кнопка остаётся, а под ней сообщение.
 async function refill(b, left, more){
@@ -1729,6 +1910,8 @@ $('v').addEventListener('click', async e => {
     if (!await setMark(mk.dataset.mark, set.dataset.set)) mk.insertAdjacentHTML('beforeend', `<span class="err" role="alert">${FAILED}</span>`);
     return;
   }
+  const les = e.target.closest('[data-les]');
+  if (les) return lesSet(les.dataset.les);
   if (e.target.closest('[data-edit-marks]')) return startPick();
   if (e.target.closest('[data-tip]')){ mem.set('rus-tip', true); drawMarks(); return $('all').focus({preventScroll:true}); }
   const all = e.target.closest('[data-all]'), p = picking();
@@ -1773,7 +1956,7 @@ async function route(){
   if (kind && !GRADES.includes(g) || !kind && view!=='classes' && view!=='trash' && view!=='move') view = kind = '';
   if (kind!=='plan') plan = null;
   $('way').hidden = true; $('way').classList.remove('on');
-  if (kind!=='class') ended = null;
+  if (kind!=='class') ended = null, forget();
   drawPath();
   if (!view){ $('v').hidden = true; $('v').innerHTML = ''; $('v-who').hidden = false; drawList(); }
   else if (view==='classes') showClasses();
@@ -1804,7 +1987,7 @@ async function ahead(){
 }
 
 function start(data){
-  if (data?.draft) $('new-name').value = data.draft;
+  if (data?.draft){ $('new-name').value = data.draft; adding = true; }
   view = location.hash.slice(1);
   route(); connect();
   load(8).then(() => { if (view==='classes') showClasses(); }).catch(() => {}).then(() => setTimeout(ahead, 3000));

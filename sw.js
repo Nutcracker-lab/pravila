@@ -1,5 +1,5 @@
 // Приложение лежит на устройстве и открывается без интернета. Новая версия скачивается в фоне и видна со следующего открытия.
-const CACHE = 'russkiy-2e34d31ac612', KEEP = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
+const CACHE = 'russkiy-f687638a3040', KEEP = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 self.addEventListener('install', e => e.waitUntil(
   caches.open(CACHE).then(c => c.addAll(KEEP.map(u => new Request(u, {cache:'reload'})))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(
