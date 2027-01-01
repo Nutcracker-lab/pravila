@@ -279,10 +279,10 @@ body:has(#bar:not([hidden])) main .in{padding-bottom:150px}
 .plan-card .acts{align-items:center;gap:4px 20px;margin-top:22px}
 .plan-card .acts .link{padding:0}.plan-card .acts p{display:flex;flex-wrap:wrap;gap:0 20px}.plan-card .quiet{font-weight:400;color:var(--muted)}
 /* облачко показывает на «Изменить»: на телефоне снизу, на широком экране сбоку */
-.bub{position:relative;display:flex;align-items:center;gap:16px;max-width:100%;padding:4px 16px;border-radius:14px;background:#ecdcae;font-size:16px;line-height:1.35;animation:rise .3s ease-out .4s backwards}
+.bub{position:relative;display:flex;align-items:center;gap:16px;max-width:100%;padding:4px 16px;border-radius:14px;background:#ecdcae;font-size:16px;line-height:1.35;text-wrap:balance;animation:rise .3s ease-out .4s backwards}
 .bub::before{content:"";position:absolute;left:-6px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:3px;background:inherit;transform:rotate(45deg)}
 .bub>*{position:relative}.plan-card .acts:has(.bub) .quiet{font-weight:600;color:var(--ink)}
-@media(min-width:701px){.plan-card .acts p:has(+.bub){display:contents}.bub{order:1}.bub~*,.plan-card .acts:has(.bub) [data-end]{order:2}}
+@media(min-width:701px){.plan-card .acts p:has(+.bub){display:contents}.bub{order:1;max-width:292px}.bub~*,.plan-card .acts:has(.bub) [data-end]{order:2}}
 @media(max-width:700px){.plan-card .acts p:has(+.bub){margin-bottom:4px!important}.bub::before{left:34px;top:-6px;margin:0}}
 @media(max-width:700px){.plan-card .acts p{flex-basis:100%;justify-content:space-between;margin-bottom:-8px}}
 .wave .ico{animation:pop .24s ease-out var(--w) backwards}.wave .again{animation:rise .24s ease-out .28s backwards}
@@ -1466,7 +1466,7 @@ function cardHtml(s, g, d){
   `<section class="plan-card" aria-labelledby="pc-h"><h2 id="pc-h">Идеи для урока</h2>
   <div class="pc-g"><h3>Повторить пройденное</h3>${P.past.length ? list(P.past, 'past') : '<p>На этом уроке повторения нет</p>'}${plus('past', 'на повторение')}</div>
   <div class="pc-g"><h3>Разобрать новое</h3>${n ? list(P.news, 'news') : `<p>${suggest(s, g, d).news.length ? 'На этом уроке нового правила нет' : 'Больше нечего предложить, выберите сами'}</p>`}${plus('news', 'новое')}</div>
-  <div class="acts">${fix ? '<button class="btn" data-fix="">Готово</button>' : `<a class="btn" href="#plan-${g}">${P.go ? `Продолжить: шаг ${P.step} из ${STEPS.length}` : 'Открыть урок'}</a><p><button class="link quiet" data-fix="1" aria-label="Изменить идеи для урока">Изменить</button>${P.go ? '<button class="link" data-end>Закончить урок</button>' : ''}</p>${hinted ? '' : '<div class="bub" role="note"><span>Можно выбрать другие идеи</span><button class="link" data-hint>ОК</button></div>'}`}</div></section>`;
+  <div class="acts">${fix ? '<button class="btn" data-fix="">Готово</button>' : `<a class="btn" href="#plan-${g}">${P.go ? `Продолжить: шаг ${P.step} из ${STEPS.length}` : 'Открыть урок'}</a><p><button class="link quiet" data-fix="1" aria-label="Изменить идеи для урока">Изменить</button>${P.go ? '<button class="link" data-end>Закончить урок</button>' : ''}</p>${hinted ? '' : '<div class="bub" role="note"><span>Идеи для&nbsp;урока можно заменить или&nbsp;выбрать&nbsp;ещё</span><button class="link" data-hint>ОК</button></div>'}`}</div></section>`;
 }
 // «Изменить» и «Готово». Значки проявляются один раз, строка за строкой. Нажимать на них можно сразу.
 function fixCard(yes){
